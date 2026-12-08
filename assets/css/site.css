@@ -507,3 +507,9 @@ a:has(> .wa-icon) { display: inline-flex; align-items: center; gap: 6px; white-s
 .clip { margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--chip); }
 .clip video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; }
 @media (max-width: 560px) { .clips { grid-template-columns: repeat(2, minmax(0, 1fr)); } .clip:nth-child(3) { grid-column: 1 / -1; max-width: 50%; justify-self: center; } }
+
+/* Lab pup: a quiet lane under the cards where it walks. Never takes clicks, never holds text. */
+.wolf-lane { position: relative; height: 112px; pointer-events: none; }
+.wolf-sprite { position: absolute; left: 0; top: 0; display: block; max-width: none; pointer-events: none; opacity: 0; transition: opacity .25s; will-change: transform; user-select: none; }
+@media (max-width: 600px) { .wolf-lane { height: 84px; } }
+@media (prefers-reduced-motion: reduce) { .wolf-sprite { display: none; } }
