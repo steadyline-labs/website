@@ -121,8 +121,9 @@
     <div class="wrap">
       <!-- Launch island: edit only this config for the next launch (new id shows it again). One entry in "items" per piece of news. -->
       <script type="application/json" id="launch-config">
-        {"id": "news-2026-12-fathom-pulse-play", "until": "2026-12-22",
+        {"id": "news-2026-12-punchpop-play", "until": "2026-12-26",
          "items": [
+          {"icon": "/assets/apps/kapisma.png", "text": "PunchPop is live on Google Play", "note": "A cartoon boxing game: put any face on your rival and share a 4-picture KO collage. Free.", "more": {"label": "Read the lab note", "href": "/notes/#punchpop-live"}, "linkLabel": "Google Play ↗", "href": "https://play.google.com/store/apps/details?id=com.steadylinelabs.punchpop"},
           {"icon": "/assets/apps/fathom-pulse.png", "text": "Fathom Pulse launches on Google Play", "note": "API spec runner: run your OpenAPI, Swagger or Postman API tests from your phone. iOS is coming soon.", "more": {"label": "Read the lab note", "href": "/notes/#fathom-pulse-launch"}, "linkLabel": "Google Play ↗", "href": "https://play.google.com/store/apps/details?id=com.fathom.pulse"},
           {"icon": "/assets/apps/bilat.png", "text": "Bil At! 1.4.7 is out: a new Ok Meydanı", "note": "A chapter map through the ages, chests, master duels and bow upgrades. Plus Alp and Banu.", "more": {"label": "Read the lab note", "href": "/notes/#bil-at-1-4-7"}, "linkLabel": "Google Play ↗", "href": "https://play.google.com/store/apps/details?id=com.steadylinelabs.bilat", "alt": {"label": "App Store ↗", "href": "https://apps.apple.com/tr/app/bil-at-bilgi-yar%C4%B1%C5%9Fmas%C4%B1/id6821452285"}}
          ],
@@ -220,7 +221,8 @@
         <!-- /App: BilAt -->
 
         <!-- App: PunchPop (copy block) -->
-        <article class="app-card">
+        <article class="app-card has-hero">
+          <div class="app-hero-wrap" aria-hidden="true"><div><picture><source type="image/webp" srcset="/assets/heroes/punchpop-512.webp 512w, /assets/heroes/punchpop-1024.webp 1024w" sizes="(min-width: 700px) 380px, 100vw"><img class="app-hero" src="/assets/heroes/punchpop-1024.png" srcset="/assets/heroes/punchpop-512.png 512w, /assets/heroes/punchpop-1024.png 1024w" sizes="(min-width: 700px) 380px, 100vw" alt="" width="1024" height="500" loading="lazy" decoding="async"></picture></div></div>
           <div class="app-head">
             <img src="/assets/apps/kapisma.png" alt="" width="64" height="64">
             <div>
@@ -230,7 +232,6 @@
           </div>
           <ul class="badges">
             <li class="badge available">On Google Play</li>
-            <li class="badge soon">iOS · Coming later</li>
           </ul>
           <div class="app-links">
             <a href="/punchpop/">About the app</a>
