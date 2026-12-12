@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blöf masası · Steadyline Labs</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261113a">
+<style>.code{font:600 2.4rem/1.2 "Instrument Sans",sans-serif;letter-spacing:.25em;margin:.6em 0}</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="/" aria-label="Steadyline Labs home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect class="tile" width="64" height="64" rx="14"/><rect class="glyph" x="12" y="20" width="8" height="8" rx="2"/><rect class="glyph" x="12" y="36" width="40" height="8" rx="4"/></svg>
+    <span>Steadyline <span class="labs">Labs</span></span>
+  </a>
+</div></header>
+<main class="page notfound"><div class="wrap">
+  <h1>Blöf masasına davet edildin</h1>
+  <p id="tr">Kod: <span class="code" id="code1">------</span></p>
+  <p>Blöf uygulaması çok yakında. Yayınlandığında bu kodla masaya katılabilirsin.</p>
+  <h2>You were invited to a Blöf table</h2>
+  <p>Code: <span class="code" id="code2">------</span></p>
+  <p>The app is coming soon. Once it is out, join the table with this code.</p>
+  <a class="back" href="/">Steadyline Labs</a>
+</div></main>
+<script>
+var q=new URLSearchParams(location.search).get("c")||"";
+var c=q.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);
+if(c.length===6){document.getElementById("code1").textContent=c;document.getElementById("code2").textContent=c;}
+</script>
+</body>
+</html>
