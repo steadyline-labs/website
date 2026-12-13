@@ -134,6 +134,8 @@ h3 { font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; }
 /* Sections: separated by space only, so the road is the one full line on the page */
 .section > .wrap { padding-top: clamp(40px, 6vw, 64px); padding-bottom: clamp(40px, 6vw, 64px); }
 #products .section-label { margin-bottom: 24px; }
+#products .group-label { margin-top: 48px; }
+#products .app-grid--lab { margin-top: 16px; }
 
 /* App cards */
 .app-grid {
@@ -167,6 +169,8 @@ h3 { font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; }
 .app-card--wide .app-links { margin: 0; padding: 0; border-top: 0; }
 /* The released product stands out without motion: deeper soft shadow, slightly darker border */
 .app-card--wide { border-color: var(--line-live); box-shadow: var(--shadow-live); }
+/* Coming-soon cards sit full width like the wide ones but keep the plain card look */
+.app-card--soon { border-color: var(--line); box-shadow: var(--shadow); }
 /* Coming from the lab: one compact row for apps still in development */
 .lab-row {
   flex-direction: row;
