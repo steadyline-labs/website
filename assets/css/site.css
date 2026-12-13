@@ -164,7 +164,12 @@ h3 { font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; }
   gap: 20px 40px;
 }
 .app-card--wide .app-head { flex: 1 1 380px; min-width: 0; }
-.app-card--wide .app-head p { max-width: 480px; }
+.app-card--wide .app-head p { max-width: 75ch; }
+/* Wide cards with a link row: text takes the full width, links drop to their own line below */
+@media (min-width: 700px) {
+  .app-card--wide:has(.app-links) .app-head { flex-basis: 100%; }
+  .app-card--wide:has(.app-links) .app-links { margin-left: 0; }
+}
 .app-card--wide .badges { margin-top: 18px; }
 .app-card--wide .app-links { margin: 0; padding: 0; border-top: 0; }
 /* The released product stands out without motion: deeper soft shadow, slightly darker border */
