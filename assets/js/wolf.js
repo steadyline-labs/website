@@ -7,7 +7,7 @@
   if (rm && rm.matches) return;
 
   var sky = document.createElement('img');
-  sky.src = '/assets/apps/dev-4-sky.png?v=20261208a'; sky.alt = ''; sky.width = 44; sky.height = 44;
+  sky.src = '/assets/apps/dev-4-sky.png?v=20261216a'; sky.alt = ''; sky.width = 44; sky.height = 44;
   sky.setAttribute('aria-hidden', 'true');
   sky.style.cssText = 'position:absolute;left:0;top:0;width:44px;height:44px;border-radius:10px;opacity:0;transition:opacity .25s;pointer-events:none';
   var wrap = win.parentNode; wrap.style.position = 'relative';
@@ -20,8 +20,10 @@
   el.className = 'wolf-sprite';
   lane.appendChild(el);
 
-  var WALK = '/assets/apps/wolf-walk.webp?v=20261208a', IDLE = '/assets/apps/wolf-idle.webp?v=20261208a';
+  var WALK = '/assets/apps/wolf-walk.webp?v=20261216a', IDLE = '/assets/apps/wolf-idle.webp?v=20261216a';
   var NW = 326 / 220, NI = 265 / 224, IRATIO = 1.055;
+  var SIT = ['/assets/apps/wolf-sit.webp?v=20261216a', '/assets/apps/wolf-sit2.webp?v=20261216a'], SITW = [131 / 220, 147 / 220], SRATIO = 1.05;
+  var sitK = 0, sitLeg = 0, sitN = 0, cd = 0, pre = false;
   var small = false, H = 100, SPEED = 70, st = 'home', t = 0, x = 0, dir = 1, y = 0, sc = 1, img = '', leg = 0, legs = 3;
   var hop = null, last = 0, running = false, timer = 0;
 
@@ -37,9 +39,10 @@
     return small || tx.getBoundingClientRect().top > win.getBoundingClientRect().bottom - 6;
   }
   function setImg(s) { if (img !== s) { img = s; el.src = s; } }
-  function wh(s) { return s === IDLE ? H * IRATIO : H; }
+  function isSit() { return st === 'sit'; }
+  function wh(s) { return s === IDLE ? H * IRATIO : (isSit() ? H * SRATIO : H); }
   function place() {
-    var h = wh(img), w = img === IDLE ? h * NI : h * NW;
+    var h = wh(img), w = isSit() ? h * SITW[sitK] : (img === IDLE ? h * NI : h * NW);
     var gy = lane.clientHeight - h - 2;
     el.style.width = w + 'px'; el.style.height = h + 'px';
     var flip = dir < 0 ? ' scaleX(-1)' : '';
@@ -50,13 +53,15 @@
     var L = laneRect(), W = win.getBoundingClientRect();
     return { x: W.left + W.width / 2 - L.left, y: (W.bottom - L.top) - (lane.clientHeight - wh(WALK) - 2) - wh(WALK) };
   }
-  function show(v) { el.style.opacity = v ? '1' : '0'; }
+  function show(v) { el.style.opacity = v ? '1' : '0'; el.style.pointerEvents = v ? 'auto' : 'none'; }
   function away(on) { sky.style.opacity = on ? '1' : '0'; }
   function edge(side) { var L = laneRect(); return side < 0 ? -L.left - H * 1.6 : window.innerWidth - L.left + H * 1.6; }
 
   function goHome() { st = 'home'; show(false); away(false); t = rnd(18, 32); }
   function leave() {
     measure(); dir = 1; setImg(WALK); legs = small ? 2 : 3;
+    sitLeg = Math.random() < .34 ? 1 + Math.floor(Math.random() * legs) : 0; // about 1 in 3 outings includes a sit
+    if (!pre) { pre = true; for (var i = 0; i < SIT.length; i++) new Image().src = SIT[i]; }
     var p = winPoint(); away(true);
     if (simple()) { x = Math.max(H * .6, p.x); y = 0; sc = 1; hop = null; st = 'walk'; t = rnd(3, 6); show(true); }
     else { hop = { x0: p.x, y0: p.y, x1: p.x + rnd(60, 110), k: 0 }; x = p.x; y = p.y; sc = .45; st = 'hopout'; show(true); }
@@ -66,13 +71,22 @@
     var r = Math.random();
     if (leg >= legs) { st = 'toHome'; return; }
     leg++;
+    if (leg === sitLeg) { startSit(); return; }
     if (r < .42) { st = 'idle'; t = rnd(2.2, 3.6); setImg(IDLE); }
     else if (r < .7) { dir = -dir; st = 'walk'; t = rnd(3, 6); setImg(WALK); }
     else if (r < .85 && !small) { st = 'exit'; setImg(WALK); }
     else { st = 'walk'; t = rnd(3, 6); setImg(WALK); }
   }
+  function startSit() { // sits, looks at us, blep or head tilt, then carries on
+    sitK = Math.floor(Math.random() * SIT.length); sitN++; sitLeg = 0;
+    st = 'sit'; t = sitK ? 4.2 : 4.0; dir = 1; img = ''; setImg(SIT[sitK] + '&r=' + sitN); place();
+  }
+  function poke() { if ((st === 'walk' || st === 'idle') && cd <= 0) startSit(); }
+  el.style.cursor = 'pointer';
+  el.addEventListener('pointerenter', poke); el.addEventListener('pointerdown', poke);
   function step(dt) {
-    var p;
+    var p; if (cd > 0) cd -= dt;
+    if (st === 'sit') { t -= dt; if (t <= 0) { cd = 6; st = 'walk'; setImg(WALK); t = rnd(3, 6); } place(); return; }
     if (st === 'home') { t -= dt; if (t <= 0) { leg = 0; leave(); } return; }
     if (st === 'hopout') {
       hop.k += dt / .75; var k = Math.min(1, hop.k);
@@ -121,5 +135,5 @@
   if (rm && rm.addEventListener) rm.addEventListener('change', function (e) { if (e.matches) still(); else { goHome(); t = 4; start(); } });
 
   measure(); show(false); goHome(); t = rnd(4, 6); start();
-  window.__wolf = function () { return { st: st, x: x }; };
+  window.__wolf = function (go) { if (go === 'sit') { cd = 0; if (st === 'walk' || st === 'idle') startSit(); } return { st: st, x: x, k: sitK }; };
 })();
