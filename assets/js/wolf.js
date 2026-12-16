@@ -15,14 +15,18 @@
   slot.style.cssText = 'position:relative;display:block;width:44px;height:44px;flex:none';
   wrap.insertBefore(slot, win); slot.appendChild(win); slot.appendChild(sky);
 
-  var el = document.createElement('img');
-  el.alt = ''; el.setAttribute('aria-hidden', 'true'); el.decoding = 'async';
-  el.className = 'wolf-sprite';
-  lane.appendChild(el);
+  var el;
+  function mk() {
+    var n = document.createElement('img');
+    n.alt = ''; n.setAttribute('aria-hidden', 'true'); n.decoding = 'async';
+    n.className = 'wolf-sprite'; n.style.cursor = 'pointer';
+    n.addEventListener('pointerenter', poke); n.addEventListener('pointerdown', poke);
+    lane.appendChild(n); return n;
+  }
 
   var WALK = '/assets/apps/wolf-walk.webp?v=20261216a', IDLE = '/assets/apps/wolf-idle.webp?v=20261216a';
   var NW = 326 / 220, NI = 265 / 224, IRATIO = 1.055;
-  var SIT = ['/assets/apps/wolf-sit.webp?v=20261216a', '/assets/apps/wolf-sit2.webp?v=20261216a'], SITW = [131 / 220, 147 / 220], SRATIO = 1.05;
+  var SIT = ['/assets/apps/wolf-sit3d.webp?v=20261216b'], SITW = [308 / 237], SRATIO = 237 / 220; // sit take is cut from the walk/idle video look, same px-per-video-px as walk; faces right, mirrored by dir
   var sitK = 0, sitLeg = 0, sitN = 0, cd = 0, pre = false;
   var small = false, H = 100, SPEED = 70, st = 'home', t = 0, x = 0, dir = 1, y = 0, sc = 1, img = '', leg = 0, legs = 3;
   var hop = null, last = 0, running = false, timer = 0;
@@ -39,6 +43,11 @@
     return small || tx.getBoundingClientRect().top > win.getBoundingClientRect().bottom - 6;
   }
   function setImg(s) { if (img !== s) { img = s; el.src = s; } }
+  function fadeSwap(s) { // short crossfade between sprites (a fresh element restarts the animated webp from its first frame)
+    var old = el; if (old) { old.style.pointerEvents = 'none'; old.style.transition = 'opacity .18s'; old.style.opacity = '0'; setTimeout(function () { if (old.parentNode) old.parentNode.removeChild(old); }, 300); }
+    el = mk(); el.style.transition = 'opacity .18s'; img = s; el.src = s; place();
+    var n = el; requestAnimationFrame(function () { n.style.opacity = '1'; n.style.pointerEvents = 'auto'; });
+  }
   function isSit() { return st === 'sit'; }
   function wh(s) { return s === IDLE ? H * IRATIO : (isSit() ? H * SRATIO : H); }
   function place() {
@@ -79,14 +88,12 @@
   }
   function startSit() { // sits, looks at us, blep or head tilt, then carries on
     sitK = Math.floor(Math.random() * SIT.length); sitN++; sitLeg = 0;
-    st = 'sit'; t = sitK ? 4.2 : 4.0; dir = 1; img = ''; setImg(SIT[sitK] + '&r=' + sitN); place();
+    st = 'sit'; t = 5.4; fadeSwap(SIT[sitK]); // sits down facing the way it was walking, body to that side, head turns to us
   }
   function poke() { if ((st === 'walk' || st === 'idle') && cd <= 0) startSit(); }
-  el.style.cursor = 'pointer';
-  el.addEventListener('pointerenter', poke); el.addEventListener('pointerdown', poke);
   function step(dt) {
     var p; if (cd > 0) cd -= dt;
-    if (st === 'sit') { t -= dt; if (t <= 0) { cd = 6; st = 'walk'; setImg(WALK); t = rnd(3, 6); } place(); return; }
+    if (st === 'sit') { t -= dt; if (t <= 0) { cd = 6; st = 'walk'; t = rnd(3, 6); fadeSwap(WALK); } else place(); return; }
     if (st === 'home') { t -= dt; if (t <= 0) { leg = 0; leave(); } return; }
     if (st === 'hopout') {
       hop.k += dt / .75; var k = Math.min(1, hop.k);
@@ -134,6 +141,6 @@
   function still() { stop(); show(false); away(false); st = 'home'; }
   if (rm && rm.addEventListener) rm.addEventListener('change', function (e) { if (e.matches) still(); else { goHome(); t = 4; start(); } });
 
-  measure(); show(false); goHome(); t = rnd(4, 6); start();
+  el = mk(); measure(); show(false); goHome(); t = rnd(4, 6); start();
   window.__wolf = function (go) { if (go === 'sit') { cd = 0; if (st === 'walk' || st === 'idle') startSit(); } return { st: st, x: x, k: sitK }; };
 })();
