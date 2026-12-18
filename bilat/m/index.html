@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bil At! challenge · Steadyline Labs</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#100F0E" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261113a">
+<style>[hidden]{display:none!important}.code{font:600 2.4rem/1.2 "Instrument Sans",sans-serif;letter-spacing:.2em;margin:.6em 0;display:block}.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.25rem 0}</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="/" aria-label="Steadyline Labs home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect class="tile" width="64" height="64" rx="14"/><rect class="glyph" x="12" y="20" width="8" height="8" rx="2"/><rect class="glyph" x="12" y="36" width="40" height="8" rx="4"/></svg>
+    <span>Steadyline <span class="labs">Labs</span></span>
+  </a>
+</div></header>
+<main class="page notfound"><div class="wrap">
+  <p class="section-label label">Bil At!</p>
+  <h1>You've been challenged</h1>
+  <p>A friend challenged you to the same 10 questions in Bil At!. Beat their score.</p>
+  <p id="codebox" hidden>Challenge code: <span class="code" id="code">--------</span></p>
+  <div class="actions">
+    <a class="btn-primary" id="open" href="bilat://m/" hidden>Open in Bil At!</a>
+    <a class="btn-primary" id="play" href="https://play.google.com/store/apps/details?id=com.steadylinelabs.bilat" rel="noopener">Get it on Google Play ↗</a>
+    <a class="btn-primary" href="https://apps.apple.com/app/id6821452285" rel="noopener">Download on the App Store ↗</a>
+  </div>
+  <p>Already have the game? Tap "Open in Bil At!".</p>
+  <a class="back" href="/bil-at/">About Bil At!</a>
+</div></main>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search).get("c")||"";
+  var c=q.toUpperCase().replace(/[^0-9A-HJKMNP-TV-Z]/g,"");
+  if(c.length!==8)return;
+  document.getElementById("code").textContent=c;
+  document.getElementById("codebox").hidden=false;
+  var o=document.getElementById("open");o.href="bilat://m/"+c;o.hidden=false;
+  document.getElementById("play").href="https://play.google.com/store/apps/details?id=com.steadylinelabs.bilat&referrer="+encodeURIComponent("bilat_m="+c);
+})();
+</script>
+</body>
+</html>
