@@ -60,8 +60,8 @@
         <li>Your videos are processed on your device. Nothing is uploaded, and we run no servers that receive your videos.</li>
         <li>The app asks for access to your photo and video library only to list your videos, shrink them and find duplicates.</li>
         <li>There is no account and no sign-in.</li>
-        <li>There are no ads, no ad SDK and no tracking. The advertising identifier is not collected.</li>
-        <li>The app sends no usage statistics.</li>
+        <li>There are no ads, no ad SDK and no tracking. The advertising identifier is not collected or sent; the Android app only compares it on the phone to recognise our own test phones.</li>
+        <li>The app uses Firebase Analytics (Google) for basic usage events, such as how many videos a scan found and which features are used. It does not send your videos, their names or their contents.</li>
         <li>We do not sell your data.</li>
       </ul>
       <h2>Who this policy is for</h2>
@@ -76,7 +76,9 @@
       <h2>What stays on your device</h2>
       <p>The app's settings, how many free shrinks you have used and a list of videos it already shrank are stored on your device only. Your device's own backup (iCloud or Android backup) may include them under your backup settings.</p>
       <h2>Usage statistics</h2>
-      <p>The app does not collect usage statistics or crash reports at this time. If that changes, we will update this policy before it does.</p>
+      <p>We use Firebase Analytics (Google) to understand basic usage of the app, such as how many people open it, how many videos a scan finds, how much space shrinking saves and which features are used, so we can find problems and improve it. Firebase Analytics collects an app instance identifier, device information (such as model and OS version), and usage events. We do not link this data to your name, phone number, or email address. It never includes your videos, their names, or their contents. Because the app shows no ads, advertising storage and ad personalization stay off.</p>
+      <p>We use Firebase Remote Config (Google) to change some app settings without an app update; to do this, the app sends an app instance identifier and basic device information to Firebase. The app does not send crash reports.</p>
+      <p>These services are provided by Google and handle data according to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>. Google may estimate an approximate location (such as your country or city) from your IP address for these services. To ask for deletion of the Firebase Analytics data we can associate with your installation, write to us as described below.</p>
       <h2>Purchases</h2>
       <p>The yearly subscription and the lifetime unlock are handled by the App Store or Google Play. We never receive your payment details. The app keeps your purchase status on the device so it works offline and re-checks it with the store whenever possible.</p>
       <h2>Your rights and deletion</h2>
