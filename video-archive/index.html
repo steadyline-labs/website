@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600&family=IBM+Plex+Sans:wght@400;500&display=swap">
 <link rel="stylesheet" href="/assets/css/site.css?v=20261113a">
+<script src="/assets/js/analytics.js?v=20261219"></script>
 </head>
 <body>
 
@@ -73,18 +74,6 @@
 
 <script>
 (function () {
-  var GA_ID = ''; // GA4 web measurement id (G-XXXXXXXXXX); events are queued in dataLayer until set
-  window.dataLayer = window.dataLayer || [];
-  function gtag() { dataLayer.push(arguments); }
-  window.gtag = gtag;
-  if (GA_ID) {
-    var s = document.createElement('script');
-    s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
-    document.head.appendChild(s);
-    gtag('js', new Date());
-    gtag('config', GA_ID);
-  }
-
   var T = {
     tr: {
       h1: 'Depolama dolu uyar\u0131s\u0131 gelince her ay daha fazla \u00f6demeyin',
