@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Video Archive · Steadyline Labs</title>
+<title>Phone storage full? Shrink your videos, free up space · Steadyline Labs</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Shrink phone videos by about 70% and stop paying for bigger cloud storage plans.">
+<meta name="description" content="Phone storage full? Shrink your videos by about 70% and free up space, without upgrading to a bigger iCloud or Google plan.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#100F0E" media="(prefers-color-scheme: dark)">
@@ -76,8 +76,8 @@
 (function () {
   var T = {
     tr: {
-      h1: 'Depolama dolu uyar\u0131s\u0131 gelince her ay daha fazla \u00f6demeyin',
-      lede: 'Videolar telefonunuzu doldurur, siz de bulut paketini b\u00fcy\u00fct\u00fcrs\u00fcn\u00fcz. Video Ar\u015fiv videolar\u0131 telefonda yakla\u015f\u0131k %70 k\u00fc\u00e7\u00fclt\u00fcr.',
+      h1: 'Telefonun doldu mu? Videolar\u0131n\u0131 k\u00fc\u00e7\u00fclt, yer a\u00e7.',
+      lede: 'Daha b\u00fcy\u00fck iCloud ya da Google paketine ge\u00e7meden. Video Ar\u015fiv videolar\u0131 telefonda yakla\u015f\u0131k %70 k\u00fc\u00e7\u00fclt\u00fcr.',
       howh: 'Nas\u0131l \u00e7al\u0131\u015f\u0131r',
       p1: 'Videolar telefonda HEVC ile yeniden kodlan\u0131r, boyut yakla\u015f\u0131k %70 azal\u0131r. \u00c7ekim tarihi, konum ve alb\u00fcm korunur.',
       p2: '\u0130sterseniz videolar bilgisayara veya harici diske ta\u015f\u0131n\u0131r.',
@@ -88,11 +88,12 @@
       price: '399 TL/y\u0131l veya 699 TL tek seferlik',
       cmp: 'Kar\u015f\u0131la\u015ft\u0131rma: iCloud+ 2 TB ayl\u0131k 549,99 TL (Apple, T\u00fcrkiye).',
       cta: 'Erken eri\u015fim istiyorum',
+      md: 'Telefonun doldu mu? Videolar\u0131n\u0131 yakla\u015f\u0131k %70 k\u00fc\u00e7\u00fclt, yer a\u00e7. Daha b\u00fcy\u00fck iCloud ya da Google paketine ge\u00e7meden.',
       thanks: 'Test s\u00fcr\u00fcm\u00fc haz\u0131r olunca bu sayfada duyurulacak'
     },
     en: {
-      h1: 'Stop paying more every month when "storage full" appears',
-      lede: 'Videos fill your phone, so you upgrade your cloud plan. Video Archive shrinks them on the phone by about 70%.',
+      h1: 'Phone storage full? Shrink your videos, free up space.',
+      lede: 'Without upgrading to a bigger iCloud or Google plan. Video Archive shrinks your videos on the phone by about 70%.',
       howh: 'How it works',
       p1: 'Videos are re-encoded with HEVC on your phone, about 70% smaller. Capture date, location and album are kept.',
       p2: 'Optionally move videos to a computer or an external disk.',
@@ -103,6 +104,7 @@
       price: '$24.99/year or $39.99 one-time',
       cmp: 'For comparison: iCloud+ 2 TB is $9.99/month (Apple, US).',
       cta: 'I want early access',
+      md: 'Phone storage full? Shrink your videos by about 70% and free up space, without upgrading to a bigger iCloud or Google plan.',
       thanks: 'The test version will be announced on this page'
     }
   };
@@ -113,7 +115,8 @@
   function render() {
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = T[lang][el.getAttribute('data-t')]; });
-    document.title = 'Video ' + (lang === 'tr' ? 'Ar\u015fiv' : 'Archive') + ' \u00b7 Steadyline Labs';
+    document.title = T[lang].h1.replace(/\.$/, '') + ' \u00b7 Steadyline Labs';
+    document.querySelector('meta[name="description"]').setAttribute('content', T[lang].md);
   }
   render();
   document.querySelectorAll('[data-l]').forEach(function (a) {
