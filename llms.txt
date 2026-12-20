@@ -12,6 +12,7 @@
 ## Links
 - All apps: https://steadylinelabs.com/apps/
 - Daycount (Schengen 90/180 counter, Android): https://steadylinelabs.com/daycount/ (privacy: https://steadylinelabs.com/daycount/privacy/)
+- VideoZip (video shrinker and duplicate video finder): privacy https://steadylinelabs.com/videozip/privacy/
 - Homepage: https://steadylinelabs.com/
 - Tether Link Utility page: https://steadylinelabs.com/tether-link-utility/
 - Fathom Pulse page: https://steadylinelabs.com/fathompulse/
