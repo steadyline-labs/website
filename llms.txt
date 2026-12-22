@@ -16,7 +16,7 @@
 - Homepage: https://steadylinelabs.com/
 - VideoZip, on-device video shrinker and duplicate finder (coming soon): https://steadylinelabs.com/videozip/
 - Elevator (Asansör, in testing, coming soon): https://steadylinelabs.com/elevator/
-- TLU Client for desktop, Mac, Windows and Linux (coming soon): https://steadylinelabs.com/tether-link-utility/
+- TLU Client for desktop, Mac, Windows and Linux (free download): https://tetherlinkutility.com/download/
 - Tether Link Utility page: https://steadylinelabs.com/tether-link-utility/
 - Fathom Pulse page: https://steadylinelabs.com/fathompulse/
 - Bil At! page: https://steadylinelabs.com/bil-at/
