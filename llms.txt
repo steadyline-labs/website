@@ -12,9 +12,9 @@
 ## Links
 - All apps: https://steadylinelabs.com/apps/
 - Daycount (Schengen 90/180 counter, Android): https://steadylinelabs.com/daycount/ (privacy: https://steadylinelabs.com/daycount/privacy/)
-- VideoZip (video shrinker and duplicate video finder): privacy https://steadylinelabs.com/videozip/privacy/
+- VideoZip (video shrinker, coming soon): https://steadylinelabs.com/videozip/ (privacy: https://steadylinelabs.com/videozip/privacy/)
 - Homepage: https://steadylinelabs.com/
-- VideoZip, on-device video shrinker and duplicate finder (coming soon): https://steadylinelabs.com/videozip/privacy/
+- VideoZip, on-device video shrinker and duplicate finder (coming soon): https://steadylinelabs.com/videozip/
 - Elevator (Asansör, in testing, coming soon): https://steadylinelabs.com/elevator/
 - TLU Client for desktop, Mac, Windows and Linux (coming soon): https://steadylinelabs.com/tether-link-utility/
 - Tether Link Utility page: https://steadylinelabs.com/tether-link-utility/
