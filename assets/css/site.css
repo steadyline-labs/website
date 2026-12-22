@@ -166,6 +166,9 @@ h3 { font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; }
 .pc-shot { flex: none; aspect-ratio: 1024 / 500; overflow: hidden; background: var(--hero-bg, var(--chip)); }
 .pc-shot picture { display: contents; }
 .pc-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pc-shot { position: relative; }
+.pc-shot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (prefers-reduced-motion: reduce) { .pc-shot video { display: none; } }
 .pc-body { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 16px; }
 .pc-head { display: flex; align-items: center; gap: 12px; }
 .pc-icon { flex: none; width: 44px; height: 44px; border-radius: 10px; overflow: hidden; background: var(--chip); }
