@@ -14,6 +14,8 @@
 - Daycount (Schengen 90/180 counter, Android): https://steadylinelabs.com/daycount/ (privacy: https://steadylinelabs.com/daycount/privacy/)
 - VideoZip (video shrinker and duplicate video finder): privacy https://steadylinelabs.com/videozip/privacy/
 - Homepage: https://steadylinelabs.com/
+- Elevator (Asansör, in testing, coming soon): https://steadylinelabs.com/elevator/
+- Tether Link Utility desktop for Mac, Windows and Linux (coming soon): https://steadylinelabs.com/tether-link-utility/
 - Tether Link Utility page: https://steadylinelabs.com/tether-link-utility/
 - Fathom Pulse page: https://steadylinelabs.com/fathompulse/
 - Bil At! page: https://steadylinelabs.com/bil-at/
