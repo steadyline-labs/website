@@ -133,73 +133,7 @@ h3 { font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; }
 
 /* Sections: separated by space only, so the road is the one full line on the page */
 .section > .wrap { padding-top: clamp(40px, 6vw, 64px); padding-bottom: clamp(40px, 6vw, 64px); }
-#products .section-label { margin-bottom: 24px; }
-#products .group-label { margin-top: 48px; }
-#products .app-grid--lab { margin-top: 16px; }
 
-/* App cards */
-.app-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
-  gap: 16px;
-  container-type: inline-size;
-}
-.app-grid > .app-card--wide, .app-grid > .lab-row { grid-column: 1 / -1; }
-.app-card {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: clamp(20px, 3vw, 28px);
-  box-shadow: var(--shadow);
-}
-/* Tether Link Utility, the one product that is out: full width, links bottom right */
-.app-card--wide {
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px 40px;
-}
-.app-card--wide .app-head { flex: 1 1 380px; min-width: 0; }
-.app-card--wide .app-head p { max-width: 75ch; }
-/* Wide cards with a link row: text takes the full width, links drop to their own line below */
-@media (min-width: 700px) {
-  .app-card--wide:has(.app-links) .app-head { flex-basis: 100%; }
-  .app-card--wide:has(.app-links) .app-links { margin-left: 0; }
-}
-.app-card--wide .badges { margin-top: 18px; }
-.app-card--wide .app-links { margin: 0; padding: 0; border-top: 0; }
-/* The released product stands out without motion: deeper soft shadow, slightly darker border */
-.app-card--wide { border-color: var(--line-live); box-shadow: var(--shadow-live); }
-/* Coming-soon cards sit full width like the wide ones but keep the plain card look */
-.app-card--soon { border-color: var(--line); box-shadow: var(--shadow); }
-/* Coming from the lab: one compact row for apps still in development */
-.lab-row {
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px 24px;
-  padding: clamp(16px, 2.4vw, 22px) clamp(20px, 3vw, 28px);
-}
-.lab-icons { display: flex; gap: 8px; flex: none; }
-.lab-icons img, .lab-icons video { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; display: block; }
-.lab-icons video { background: var(--chip); }
-.lab-icons video::-webkit-media-controls,
-.lab-icons video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
-.lab-text { flex: 1 1 220px; min-width: 0; }
-.lab-text h3 { font-size: 19px; line-height: 1.25; }
-.lab-text p { margin: 3px 0 0; font-size: 15px; color: var(--muted); }
-.app-head { display: flex; gap: 16px; align-items: flex-start; }
-.app-head img, .app-head video { width: 64px; height: 64px; border-radius: 14px; flex: none; }
-.app-head video { display: block; object-fit: cover; background: var(--chip); }
-/* iOS (Low Power Mode, data saver) can block autoplay and draws a large play button over the icon; keep the poster clean. */
-.app-head video::-webkit-media-controls,
-.app-head video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
-.app-tile { width: 64px; height: 64px; border-radius: 14px; flex: none; border: 1px solid var(--line); background: repeating-linear-gradient(135deg, var(--chip) 0 6px, var(--line) 6px 12px); }
-.app-head p { margin: 6px 0 0; color: var(--ink2); }
 .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .badge {
   display: inline-flex;
@@ -217,18 +151,103 @@ h3 { font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; }
 .badge.new { background: #1A1A1A; color: #FFFFFF; }
 @media (prefers-color-scheme: dark) {
   .badge.new { background: #F2F2F2; color: #111111; }
-  .app-card, .launch-island { border-color: rgba(255, 255, 255, .08); }
+  .launch-island { border-color: rgba(255, 255, 255, .08); }
 }
-@media (max-width: 600px) { .app-card { padding: 16px; } }
-.app-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  margin-top: auto;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
+
+/* Products (Claude Design, Products v2, 22 Dec 2026): Apps and Games, TLU as the one featured card.
+   Feature graphics are static and always visible; layout follows the width of .prod (container queries). */
+.prod { container-type: inline-size; }
+.prod-label { margin: 0 0 20px; font-family: var(--body); font-weight: 500; font-size: 15px; line-height: 1.4; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.prod-grid + .prod-label { margin-top: 48px; }
+.prod-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+
+/* Card */
+.pc { display: flex; flex-direction: column; min-width: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+.pc-shot { flex: none; aspect-ratio: 1024 / 500; overflow: hidden; background: var(--hero-bg, var(--chip)); }
+.pc-shot picture { display: contents; }
+.pc-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pc-body { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+.pc-head { display: flex; align-items: center; gap: 12px; }
+.pc-icon { flex: none; width: 44px; height: 44px; border-radius: 10px; overflow: hidden; background: var(--chip); }
+.pc-icon img, .pc-icon video { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* iOS (Low Power Mode, data saver) can block autoplay and draws a large play button over the icon; keep the poster clean. */
+.pc-icon video::-webkit-media-controls,
+.pc-icon video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
+.pc h3 { margin: 0; min-width: 0; font-family: var(--head); font-weight: 600; font-size: 19px; line-height: 1.2; letter-spacing: -.01em; }
+.pc p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink2); text-wrap: pretty; }
+.pc h3 a { font-weight: 600; text-decoration: none; }
+.pc h3 a:hover { text-decoration: underline; text-decoration-color: var(--line2); }
+
+/* Badges and links sit at the bottom, so they line up across a row */
+.pc-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: auto 0 0; padding: 4px 0 0; list-style: none; }
+.pc-badges li { display: inline-flex; align-items: center; gap: 7px; padding: 3px 10px; border: 1px solid transparent; border-radius: 999px; font-size: 13px; font-weight: 500; line-height: 1.4; }
+.pc-badges .on { background: var(--chip); color: var(--ink); }
+.pc-badges .on::before { content: ""; flex: none; width: 6px; height: 6px; background: var(--ink); }
+.pc-badges .soon { border: 1px dashed var(--line2); color: var(--ink2); }
+.pc-badges .new { background: var(--ink); color: var(--bg); }
+.pc-links { display: flex; flex-wrap: wrap; gap: 6px 16px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.5; }
+
+/* Fathom Pulse: one step above the small cards */
+.pc--plus { border-color: var(--line-live); box-shadow: var(--shadow-live); }
+.pc--plus h3 { font-size: 22px; }
+.pc--plus p { font-size: 16px; }
+
+/* Tether Link Utility: the star */
+.pc--star { border-color: var(--line-live); box-shadow: var(--shadow-live); }
+.pc--star .pc-body { flex: none; gap: 16px; }
+.pc--star .pc-head { gap: 16px; }
+.pc--star .pc-icon { width: 64px; height: 64px; border-radius: 14px; }
+.pc--star h3 { font-size: 26px; line-height: 1.12; letter-spacing: -.02em; }
+.pc--star p { font-size: 16px; line-height: 1.55; }
+.pc--star .pc-foot { padding: 0 16px 16px; }
+.pc--star .pc-badges { margin: 0; padding: 0; gap: 8px; }
+.pc--star .pc-badges li { font-size: 14px; padding: 3px 12px; }
+.pc--star .pc-links { gap: 8px 20px; padding-top: 14px; border-top: 0; font-size: 16px; }
+/* The steady line: square traveller on a flat line, only here */
+.pc-line { margin-top: 18px; border-bottom: 2px solid var(--ink); }
+.pc-line::before { content: ""; display: block; width: 8px; height: 8px; margin-bottom: 4px; border-radius: 2px; background: var(--ink); }
+
+/* Slim rows: Elevator, Coming from the lab */
+.pc--row { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 16px; }
+.pc--row .pc-text { flex: 1 1 100%; min-width: 0; }
+.pc--row p { margin-top: 2px; }
+.pc--row .pc-badges { margin: 0; padding: 0; }
+.pc--row > a { font-size: 15px; }
+.pc-lab { margin-top: 16px; }
+.pc-lab p { color: var(--muted); }
+.pc-icons { display: flex; gap: 8px; }
+
+/* Phones: small cards go two by two, the bigger ones take the full width */
+@container (min-width: 340px) {
+  .prod-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .pc--star, .pc--plus, .pc--lead, .pc--row { grid-column: 1 / -1; }
 }
-.app-note { color: var(--muted); }
+@container (min-width: 340px) and (max-width: 559.98px) {
+  .pc--half .pc-body { padding: 14px 12px; gap: 10px; }
+  .pc--half .pc-head { gap: 9px; }
+  .pc--half .pc-icon { width: 36px; height: 36px; border-radius: 8px; }
+  .pc--half h3 { font-size: 17px; }
+}
+/* Tablets: the full width cards put the graphic beside the text */
+@container (min-width: 560px) and (max-width: 799.98px) {
+  .prod-grid { gap: 16px; }
+  .pc--row .pc-text { flex-basis: 200px; }
+  .pc--plus, .pc--lead { flex-direction: row; background: linear-gradient(90deg, var(--hero-bg) 50%, var(--surface) 50%); }
+  .pc--plus .pc-shot, .pc--lead .pc-shot { width: 50%; align-self: center; }
+}
+/* Desktop */
+@container (min-width: 800px) {
+  .prod-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .prod-grid--apps { grid-template-columns: 1.56fr minmax(0, 1fr) minmax(0, 1fr); }
+  .pc--plus, .pc--lead { grid-column: auto; }
+  .pc--plus .pc-body { padding: 18px 20px; }
+  .pc--star { display: grid; grid-template-columns: 62% minmax(0, 1fr); }
+  .pc--star .pc-body { justify-content: center; padding: 16px 24px; }
+  .pc--star .pc-foot { grid-column: 1 / -1; padding: 20px 24px; }
+  .pc--row { padding: 16px 20px; }
+  .pc--row .pc-text { flex-basis: 200px; }
+}
+@media (prefers-color-scheme: dark) { .pc { border-color: rgba(255, 255, 255, .08); } }
 
 /* About / Contact rows */
 .row { display: flex; flex-wrap: wrap; gap: 16px 32px; }
@@ -361,23 +380,7 @@ h3 { font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; }
 .hero > .wrap { position: relative; z-index: 1; }
 .fireworks-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 
-/* Card hero preview: always inside its own card. It sits there permanently on every device, no hover or slide animation. */
-.app-card { --card-pad: clamp(20px, 3vw, 28px); }
-.app-hero-wrap {
-  display: grid;
-  flex: none;
-  width: calc(100% + 2 * var(--card-pad));
-  margin: calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) 0;
-  overflow: hidden;
-  border-radius: 15px 15px 0 0;
-}
-.app-hero-wrap > div { min-height: 0; overflow: hidden; background: var(--hero-bg, transparent); }
-.app-card--wide .app-hero-wrap { flex-basis: calc(100% + 2 * var(--card-pad)); }
-.app-hero { display: block; width: 100%; height: auto; aspect-ratio: 1024 / 500; object-fit: cover; }
-
 /* App pages (/tether-link-utility/, /bil-at/): one product per page, same tokens and cards as the home page */
-.app-card h3 a { text-decoration: none; }
-.app-card h3 a:hover { text-decoration: underline; text-decoration-color: var(--line2); }
 .crumbs { margin: 0 0 28px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 14px; color: var(--muted); }
 .crumbs li + li::before { content: "/"; margin-right: 8px; color: var(--line2); }
 .crumbs a { color: var(--ink2); font-weight: 400; }
