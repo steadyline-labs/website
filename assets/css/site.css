@@ -154,7 +154,7 @@ h3 { font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; }
   .launch-island { border-color: rgba(255, 255, 255, .08); }
 }
 
-/* Products (Claude Design, Products v2, 22 Dec 2026): Apps and Games, TLU as the one featured card.
+/* Products (Products v2, 22 Dec 2026): Apps and Games, TLU as the one featured card.
    Feature graphics are static and always visible; layout follows the width of .prod (container queries). */
 .prod { container-type: inline-size; }
 .prod-label { margin: 0 0 20px; font-family: var(--body); font-weight: 500; font-size: 15px; line-height: 1.4; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
