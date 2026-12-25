@@ -20,7 +20,8 @@
       "namespace": "android_app",
       "package_name": "com.steadylinelabs.blof",
       "sha256_cert_fingerprints": [
-        "9C:ED:CA:17:76:E8:C0:6B:75:4C:BC:3A:79:2F:94:F8:32:BC:0C:D3:37:AE:82:E2:A7:7E:50:78:03:42:BD:55"
+        "9C:ED:CA:17:76:E8:C0:6B:75:4C:BC:3A:79:2F:94:F8:32:BC:0C:D3:37:AE:82:E2:A7:7E:50:78:03:42:BD:55",
+        "92:A9:EC:3A:64:85:11:16:28:89:51:0B:C0:A1:27:CB:CD:60:0E:9A:45:E8:FB:54:19:B9:EF:9C:DE:6A:60:4E"
       ]
     }
   },

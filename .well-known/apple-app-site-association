@@ -13,6 +13,16 @@
       },
       {
         "appIDs": [
+          "HT245AC6H2.com.steadylinelabs.blof"
+        ],
+        "components": [
+          {
+            "/": "/blof/r/*"
+          }
+        ]
+      },
+      {
+        "appIDs": [
           "HT245AC6H2.com.steadylinelabs.elevator"
         ],
         "components": [

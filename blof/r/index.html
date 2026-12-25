@@ -10,7 +10,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600&family=IBM+Plex+Sans:wght@400;500&display=swap">
 <link rel="stylesheet" href="/assets/css/site.css?v=20261113a">
-<style>.code{font:600 2.4rem/1.2 "Instrument Sans",sans-serif;letter-spacing:.25em;margin:.6em 0}</style>
+<style>.actions{display:flex;flex-wrap:wrap;gap:.8em;margin:1.2em 0}.code{font:600 2.4rem/1.2 "Instrument Sans",sans-serif;letter-spacing:.25em;margin:.6em 0}</style>
 <script src="/assets/js/analytics.js?v=20261219"></script>
 </head>
 <body>
@@ -22,17 +22,37 @@
 </div></header>
 <main class="page notfound"><div class="wrap">
   <h1>Blöf masasına davet edildin</h1>
-  <p id="tr">Kod: <span class="code" id="code1">------</span></p>
-  <p>Blöf Google Play'de. Uygulamayı kur ve bu kodla masaya katıl: <a href="https://play.google.com/store/apps/details?id=com.steadylinelabs.blof" rel="noopener">Google Play ↗</a></p>
+  <p>Kod: <span class="code" id="code1">--------</span></p>
+  <p>Blöf yüklüyse "Blöf'te aç" seni doğrudan masaya götürür. Yüklü değilse Google Play açılır; kurduktan sonra oyunu aç, masaya kendiliğinden katılırsın. Olmazsa "Arkadaşlarla Oyna" ekranında bu kodu yaz.</p>
   <h2>You were invited to a Blöf table</h2>
-  <p>Code: <span class="code" id="code2">------</span></p>
-  <p>Blöf is on Google Play. Install it and join the table with this code: <a href="https://play.google.com/store/apps/details?id=com.steadylinelabs.blof" rel="noopener">Google Play ↗</a></p>
+  <p>Code: <span class="code" id="code2">--------</span></p>
+  <p>With Blöf installed, "Blöf'te aç / Open in Blöf" takes you straight to the table. Without it, Google Play opens; after installing, open the game and you join the table by yourself. If not, type this code on the "Play with friends" screen.</p>
+  <div class="actions">
+    <a class="btn-primary" id="open" href="https://play.google.com/store/apps/details?id=com.steadylinelabs.blof" rel="noopener">Blöf'te aç / Open in Blöf</a>
+    <a class="btn-primary" id="play" href="https://play.google.com/store/apps/details?id=com.steadylinelabs.blof" rel="noopener">Google Play ↗</a>
+  </div>
   <a class="back" href="/">Steadyline Labs</a>
 </div></main>
 <script>
-var q=new URLSearchParams(location.search).get("c")||"";
-var c=q.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);
-if(c.length===6){document.getElementById("code1").textContent=c;document.getElementById("code2").textContent=c;}
+(function(){
+  var pkg="com.steadylinelabs.blof";
+  var q=new URLSearchParams(location.search).get("c")||"";
+  // Invite codes: 8 Crockford base32 characters (older links: 6).
+  var c=q.toUpperCase().replace(/[^0-9A-HJKMNP-TV-Z]/g,"");
+  if(c.length!==8&&c.length!==6)return;
+  document.getElementById("code1").textContent=c;
+  document.getElementById("code2").textContent=c;
+  // The Play install referrer carries the code, so the game opens this table on its first launch.
+  var store="https://play.google.com/store/apps/details?id="+pkg+"&referrer="+encodeURIComponent("blof_code="+c);
+  document.getElementById("play").href=store;
+  var o=document.getElementById("open");
+  if(/Android/i.test(navigator.userAgent)){
+    // Installed: Android opens the game at this table. Not installed: the browser falls back to Google Play.
+    o.href="intent://steadylinelabs.com/blof/r/"+c+"#Intent;scheme=https;package="+pkg+";S.browser_fallback_url="+encodeURIComponent(store)+";end";
+  }else{
+    o.href=store;
+  }
+})();
 </script>
 </body>
 </html>
