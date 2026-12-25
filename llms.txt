@@ -14,7 +14,6 @@
 - Daycount (Schengen 90/180 counter, Android): https://steadylinelabs.com/daycount/ (privacy: https://steadylinelabs.com/daycount/privacy/)
 - VideoZip (coming soon): https://steadylinelabs.com/videozip/ (privacy: https://steadylinelabs.com/videozip/privacy/)
 - Homepage: https://steadylinelabs.com/
-- VideoZip (coming soon): https://steadylinelabs.com/videozip/
 - Elevator (Asansör, in testing, coming soon): https://steadylinelabs.com/elevator/
 - TLU Client for desktop, Mac, Windows and Linux (free download): https://tetherlinkutility.com/download/
 - Tether Link Utility page: https://steadylinelabs.com/tether-link-utility/
