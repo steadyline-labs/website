@@ -8,6 +8,9 @@
         "components": [
           {
             "/": "/bilat/m/*"
+          },
+          {
+            "/": "/bilat/f/*"
           }
         ]
       },
